@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>সাহায্যতা ফাউন্ডেশন</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f5f5f5;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.mobile-container {
+  width: 100%;
+  max-width: 450px;
+  height: 100vh;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 20px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+.header {
+  background: linear-gradient(135deg, #118a4a 0%, #0f7a3d 100%);
+  color: white;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20px;
+}
+
+.header-title {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.header-icons {
+  display: flex;
+  gap: 15px;
+  font-size: 20px;
+}
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0;
+}
+
+.content::-webkit-scrollbar {
+  width: 5px;
+}
+
+.content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.content::-webkit-scrollbar-thumb {
+  background: #118a4a;
+  border-radius: 5px;
+}
+
+.dashboard {
+  padding: 20px;
+  display: none;
+}
+
+.dashboard.active {
+  display: block;
+}
+
+.balance-card {
+  background: linear-gradient(135deg, #118a4a 0%, #0f7a3d 100%);
+  color: white;
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(17,138,74,0.3);
+}
+
+.balance-label {
+  font-size: 14px;
+  opacity: 0.9;
+  margin-bottom: 5px;
+}
+
+.balance-amount {
+  font-size: 32px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.balance-amount:active {
+  transform: scale(0.95);
+}
+
+.profile-section {
+  background: #f9f9f9;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.profile-title {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.profile-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+.profile-item:last-child {
+  border-bottom: none;
+}
+
+.profile-label {
+  color: #666;
+}
+
+.profile-value {
+  color: #118a4a;
+  font-weight: bold;
+}
+
+.menu-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.menu-btn {
+  padding: 15px;
+  background: white;
+  border: 2px solid #118a4a;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: center;
+  font-size: 12px;
+  font-weight: bold;
+  color: #118a4a;
+  transition: all 0.3s;
+}
+
+.menu-btn:active {
+  background: #118a4a;
+  color: white;
+  transform: scale(0.95);
+}
+
+.form-page {
+  padding: 20px;
+  display: none;
+}
+
+.form-page.active {
+  display: block;
+}
+
+.form-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #118a4a;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #333;
+  font-size: 14px;
+}
+
+.form-input, .form-textarea {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  transition: border-color 0.3s;
+}
+
+.form-input:focus, .form-textarea:focus {
+  outline: none;
+  border-color: #118a4a;
+  box-shadow: 0 0 5px rgba(17,138,74,0.2);
+}
+
+.form-input.error, .form-textarea.error {
+  border-color: #d32f2f;
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 80px;
+  font-family: Arial, sans-serif;
+}
+
+.error-msg {
+  color: #d32f2f;
+  font-size: 12px;
+  margin-top: 3px;
+  display: none;
+}
+
+.error-msg.show {
+  display: block;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 14px;
+  background: #118a4a;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: background 0.3s;
+}
+
+.submit-btn:active {
+  background: #0f7a3d;
+  transform: scale(0.98);
+}
+
+.success-message {
+  background: #e8f8ef;
+  border: 2px solid #118a4a;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  color: #118a4a;
+  margin: 20px;
+  display: none;
+}
+
+.success-message.show {
+  display: block;
+}
+
+.success-message h2 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.success-message p {
+  font-size: 14px;
+  margin: 8px 0;
+}
+
+.withdrawal-page {
+  padding: 20px;
+  display: none;
+}
+
+.withdrawal-page.active {
+  display: block;
+}
+
+.withdrawal-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #118a4a;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.withdrawal-methods {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.method-btn {
+  padding: 15px;
+  border: 2px solid #118a4a;
+  background: white;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: center;
+  font-weight: bold;
+  color: #118a4a;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+
+.method-btn:active {
+  background: #118a4a;
+  color: white;
+  transform: scale(0.95);
+}
+
+.sidebar-menu {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 250px;
+  height: 100vh;
+  background: #118a4a;
+  color: white;
+  padding: 20px 0;
+  transform: translateX(-100%);
+  transition: transform 0.3s;
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+.sidebar-menu.open {
+  transform: translateX(0);
+}
+
+.sidebar-close {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+  padding: 10px 20px;
+  width: 100%;
+  text-align: right;
+}
+
+.menu-items {
+  list-style: none;
+  margin-top: 20px;
+}
+
+.menu-items li {
+  padding: 15px 20px;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  font-size: 16px;
+  transition: background 0.3s;
+}
+
+.menu-items li:active {
+  background: rgba(0,0,0,0.2);
+}
+
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  z-index: 999;
+}
+
+.sidebar-overlay.open {
+  display: block;
+}
+
+.bottom-nav {
+  background: #118a4a;
+  color: white;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 0;
+  padding: 10px 0;
+  border-top: 1px solid #0f7a3d;
+}
+
+.nav-item {
+  text-align: center;
+  padding: 12px 5px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background 0.3s;
+  border: none;
+  background: none;
+  color: white;
+}
+
+.nav-item:active {
+  background: rgba(0,0,0,0.2);
+}
+
+.nav-item.active {
+  background: rgba(0,0,0,0.3);
+  font-weight: bold;
+}
+
+.nav-icon {
+  font-size: 20px;
+  display: block;
+  margin-bottom: 3px;
+}
+
+.contact-section {
+  padding: 20px;
+  text-align: center;
+}
+
+.contact-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #118a4a;
+  margin-bottom: 15px;
+}
+
+.contact-box {
+  background: #f9f9f9;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.contact-label {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 5px;
+}
+
+.contact-number {
+  font-size: 18px;
+  font-weight: bold;
+  color: #118a4a;
+}
+
+.contact-btn {
+  width: 100%;
+  padding: 12px;
+  background: #118a4a;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.contact-btn:active {
+  background: #0f7a3d;
+  transform: scale(0.98);
+}
+</style>
+</head>
+<body>
+
+<div class="mobile-container">
+  <div class="header">
+    <div>
+      <button class="sidebar-btn" style="background:none; border:none; color:white; font-size:24px; cursor:pointer;">☰</button>
+    </div>
+    <div class="header-title">সাহায্যতা ফাউন্ডেশন</div>
+    <div class="header-icons">
+      <span>🔔</span>
+    </div>
+  </div>
+
+  <div class="sidebar-overlay"></div>
+  <div class="sidebar-menu">
+    <button class="sidebar-close">✕</button>
+    <ul class="menu-items">
+      <li data-page="dashboard">🏠 ড্যাশবোর্ড</li>
+      <li data-page="apply">📝 আবেদন করুন</li>
+      <li data-page="withdrawal">💸 টাকা উত্তোলন</li>
+      <li data-page="history">📋 আবেদন ইতিহাস</li>
+      <li data-page="contact">☎️ যোগাযোগ</li>
+    </ul>
+  </div>
+
+  <div class="content">
+    
+    <div class="dashboard active" id="dashboard">
+      <div class="balance-card">
+        <div class="balance-label">💰 আপনার ব্যালেন্স</div>
+        <div class="balance-amount" id="balanceAmount">০ টাকা</div>
+        <div style="font-size: 12px; margin-top: 5px; opacity: 0.8;">(ব্যালেন্স দেখতে ট্যাপ করুন)</div>
+      </div>
+
+      <div class="profile-section">
+        <div class="profile-title">👤 আপনার প্রোফাইল</div>
+        <div class="profile-item">
+          <span class="profile-label">নাম:</span>
+          <span class="profile-value" id="profileName">লগইন করুন</span>
+        </div>
+        <div class="profile-item">
+          <span class="profile-label">ফোন:</span>
+          <span class="profile-value" id="profilePhone">-</span>
+        </div>
+        <div class="profile-item">
+          <span class="profile-label">ঠিকানা:</span>
+          <span class="profile-value" id="profileAddress">-</span>
+        </div>
+      </div>
+
+      <div class="menu-buttons">
+        <button class="menu-btn" onclick="showPage('apply')">📝 আবেদন করুন</button>
+        <button class="menu-btn" onclick="showPage('withdrawal')">💸 টাকা উত্তোলন</button>
+        <button class="menu-btn" onclick="showPage('history')">📋 ইতিহাস</button>
+        <button class="menu-btn" onclick="showPage('contact')">☎️ যোগাযোগ</button>
+      </div>
+    </div>
+
+    <div class="form-page" id="apply">
+      <div class="form-title">সাহায্যের জন্য আবেদন করুন</div>
+
+      <div class="success-message" id="successMsg">
+        <h2>✅ সফল!</h2>
+        <p>আপনার আবেদন গ্রহণ করা হয়েছে।</p>
+        <p id="successAmount"></p>
+      </div>
+
+      <form id="applyForm" style="display: none;">
+        <div class="form-group">
+          <label class="form-label">আপনার নাম *</label>
+          <input type="text" class="form-input" id="applyName" placeholder="নাম লিখুন">
+          <div class="error-msg" id="applyNameError">নাম সঠিক নয়</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">আপনার ঠিকানা *</label>
+          <input type="text" class="form-input" id="applyAddress" placeholder="ঠিকানা লিখুন">
+          <div class="error-msg" id="applyAddressError">ঠিকানা লিখুন</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">মোবাইল নম্বর *</label>
+          <input type="tel" class="form-input" id="applyPhone" placeholder="01xxxxxxxxx">
+          <div class="error-msg" id="applyPhoneError">সঠিক মোবাইল নম্বর লিখুন</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">অনুদানের পরিমাণ (টাকা) *</label>
+          <input type="number" class="form-input" id="applyAmount" placeholder="পরিমাণ লিখুন" min="100">
+          <div class="error-msg" id="applyAmountError">পরিমাণ সঠিক নয়</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">কেন সাহায্য প্রয়োজন? *</label>
+          <textarea class="form-textarea" id="applyReason" placeholder="বিস্তারিত লিখুন"></textarea>
+          <div class="error-msg" id="applyReasonError">বিস্তারিত লিখুন (কমপক্ষে 10 অক্ষর)</div>
+        </div>
+
+        <button type="submit" class="submit-btn">আবেদন জমা দিন</button>
+      </form>
+    </div>
+
+    <div class="withdrawal-page" id="withdrawal">
+      <div class="withdrawal-title">টাকা উত্তোলন করুন</div>
+
+      <div class="form-group" style="padding: 20px 20px 0;">
+        <label class="form-label">আপনার নাম</label>
+        <input type="text" class="form-input" id="withdrawName" placeholder="নাম" disabled>
+      </div>
+
+      <div class="form-group" style="padding: 0 20px;">
+        <label class="form-label">ফোন নম্বর</label>
+        <input type="tel" class="form-input" id="withdrawPhone" placeholder="01xxxxxxxxx" disabled>
+      </div>
+
+      <div class="form-group" style="padding: 0 20px;">
+        <label class="form-label">উত্তোলনের পরিমাণ (টাকা)</label>
+        <input type="number" class="form-input" id="withdrawAmount" placeholder="পরিমাণ লিখুন" min="100">
+      </div>
+
+      <div style="padding: 0 20px;">
+        <label class="form-label" style="text-align: center; margin-top: 20px;">পেমেন্ট পদ্ধতি নির্বাচন করুন</label>
+        <div class="withdrawal-methods">
+          <button class="method-btn" onclick="processWithdrawal('nagad')">📱 নগদ</button>
+          <button class="method-btn" onclick="processWithdrawal('bkash')">💳 বিকাশ</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-page" id="history">
+      <div class="form-title">আপনার আবেদন ইতিহাস</div>
+      <div id="historyList" style="padding: 20px;">
+        <p style="text-align: center; color: #999;">কোন আবেদন নেই</p>
+      </div>
+    </div>
+
+    <div class="contact-section" id="contact">
+      <div class="contact-title">আমাদের সাথে যোগাযোগ করুন</div>
+      
+      <div class="contact-box">
+        <div class="contact-label">📱 IMO (সুপারিশকৃত)</div>
+        <div class="contact-number">01728753687</div>
+        <button class="contact-btn" onclick="callImo()">IMO তে কল করুন</button>
+      </div>
+
+      <div class="contact-box">
+        <div class="contact-label">⚠️ শুধুমাত্র IMO এ কল করুন</div>
+        <p style="font-size: 14px; color: #666; margin-top: 10px;">সাপোর্ট টিম IMO তে উপলব্ধ। অন্য কোন মাধ্যমে আমরা পরিষেবা দিই না।</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="bottom-nav">
+    <button class="nav-item active" data-page="dashboard" onclick="switchNav(this)">
+      <span class="nav-icon">🏠</span>
+      <span>ড্যাশবোর্ড</span>
+    </button>
+    <button class="nav-item" data-page="apply" onclick="switchNav(this)">
+      <span class="nav-icon">📝</span>
+      <span>আবেদন</span>
+    </button>
+    <button class="nav-item" data-page="withdrawal" onclick="switchNav(this)">
+      <span class="nav-icon">💸</span>
+      <span>উত্তোলন</span>
+    </button>
+    <button class="nav-item" data-page="contact" onclick="switchNav(this)">
+      <span class="nav-icon">☎️</span>
+      <span>যোগাযোগ</span>
+    </button>
+  </div>
+</div>
+
+<script>
+const userId = 'user_' + Date.now();
+let userData = JSON.parse(localStorage.getItem(userId)) || {
+  name: '',
+  phone: '',
+  address: '',
+  balance: 0,
+  applications: []
+};
+
+function showPage(pageId) {
+  document.querySelectorAll('.form-page, .dashboard, .withdrawal-page, .contact-section').forEach(el => {
+    el.classList.remove('active');
+  });
+  document.getElementById(pageId).classList.add('active');
+  
+  if (pageId === 'apply') {
+    document.getElementById('applyForm').style.display = 'block';
+    document.getElementById('successMsg').classList.remove('show');
+  }
+  
+  if (pageId === 'history') {
+    showHistory();
+  }
+  
+  closeSidebar();
+}
+
+function switchNav(btn) {
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  btn.classList.add('active');
+  const pageId = btn.getAttribute('data-page');
+  showPage(pageId);
+}
+
+const sidebarBtn = document.querySelector('.sidebar-btn');
+const sidebar = document.querySelector('.sidebar-menu');
+const overlay = document.querySelector('.sidebar-overlay');
+
+sidebarBtn.addEventListener('click', () => {
+  sidebar.classList.add('open');
+  overlay.classList.add('open');
+});
+
+function closeSidebar() {
+  sidebar.classList.remove('open');
+  overlay.classList.remove('open');
+}
+
+overlay.addEventListener('click', closeSidebar);
+document.querySelector('.sidebar-close').addEventListener('click', closeSidebar);
+
+document.querySelectorAll('.menu-items li').forEach(item => {
+  item.addEventListener('click', () => {
+    const page = item.getAttribute('data-page');
+    showPage(page);
+  });
+});
+
+function updateProfile() {
+  document.getElementById('profileName').textContent = userData.name || 'লগইন করুন';
+  document.getElementById('profilePhone').textContent = userData.phone || '-';
+  document.getElementById('profileAddress').textContent = userData.address || '-';
+  document.getElementById('balanceAmount').textContent = userData.balance.toLocaleString('bn-BD') + ' টাকা';
+}
+
+document.getElementById('balanceAmount').addEventListener('click', function() {
+  alert('আপনার ব্যালেন্স: ' + userData.balance.toLocaleString('bn-BD') + ' টাকা');
+});
+
+document.getElementById('applyForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const name = document.getElementById('applyName').value.trim();
+  const address = document.getElementById('applyAddress').value.trim();
+  const phone = document.getElementById('applyPhone').value.trim();
+  const amount = parseInt(document.getElementById('applyAmount').value);
+  const reason = document.getElementById('applyReason').value.trim();
+  
+  let isValid = true;
+  
+  ['applyName', 'applyAddress', 'applyPhone', 'applyAmount', 'applyReason'].forEach(id => {
+    clearError(id);
+  });
+  
+  if (name.length < 3) {
+    showError('applyName');
+    isValid = false;
+  }
+  if (!address) {
+    showError('applyAddress');
+    isValid = false;
+  }
+  if (!/^01[0-9]{9}$/.test(phone)) {
+    showError('applyPhone');
+    isValid = false;
+  }
+  if (amount < 100) {
+    showError('applyAmount');
+    isValid = false;
+  }
+  if (reason.length < 10) {
+    showError('applyReason');
+    isValid = false;
+  }
+  
+  if (isValid) {
+    userData.name = name;
+    userData.address = address;
+    userData.phone = phone;
+    userData.balance += amount;
+    
+    userData.applications.push({
+      date: new Date().toLocaleString('bn-BD'),
+      amount: amount,
+      reason: reason
+    });
+    
+    localStorage.setItem(userId, JSON.stringify(userData));
+    updateProfile();
+    
+    document.getElementById('successAmount').textContent = '✅ ' + amount.toLocaleString('bn-BD') + ' টাকা যোগ হয়েছে!';
+    document.getElementById('applyForm').style.display = 'none';
+    document.getElementById('successMsg').classList.add('show');
+    
+    setTimeout(() => {
+      document.getElementById('applyForm').reset();
+      document.getElementById('applyForm').style.display = 'block';
+      document.getElementById('successMsg').classList.remove('show');
+    }, 2000);
+  }
+});
+
+function showError(id) {
+  document.getElementById(id).classList.add('error');
+  document.getElementById(id + 'Error').classList.add('show');
+}
+
+function clearError(id) {
+  document.getElementById(id).classList.remove('error');
+  document.getElementById(id + 'Error').classList.remove('show');
+}
+
+function processWithdrawal(method) {
+  const name = userData.name;
+  const phone = userData.phone;
+  const amount = parseInt(document.getElementById('withdrawAmount').value);
+  
+  if (!amount || amount < 100) {
+    alert('সঠিক পরিমাণ লিখুন (কমপক্ষে ১০০ টাকা)');
+    return;
+  }
+  
+  if (amount > userData.balance) {
+    alert('আপনার ব্যালেন্স অপর্যাপ্ত!');
+    return;
+  }
+  
+  const methodName = method === 'nagad' ? 'নগদ' : 'বিকাশ';
+  alert(`উত্তোলন অনুরোধ:\nনাম: ${name}\nফোন: ${phone}\nপরিমাণ: ${amount} টাকা\nপদ্ধতি: ${methodName}\n\nIMO তে এই তথ্য সহ যোগাযোগ করুন: 01728753687`);
+}
+
+function showHistory() {
+  const historyList = document.getElementById('historyList');
+  if (userData.applications.length === 0) {
+    historyList.innerHTML = '<p style="text-align: center; color: #999;">কোন আবেদন নেই</p>';
+    return;
+  }
+  
+  historyList.innerHTML = userData.applications.map((app, index) => `
+    <div style="background: #f9f9f9; padding: 12px; border-radius: 8px; margin-bottom: 10px;">
+      <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+        <strong>আবেদন #${index + 1}</strong>
+        <strong style="color: #118a4a;">${app.amount.toLocaleString('bn-BD')} টাকা</strong>
+      </div>
+      <div style="font-size: 12px; color: #666;">
+        <p>📅 ${app.date}</p>
+        <p>📝 ${app.reason.substring(0, 50)}...</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+function callImo() {
+  window.open('imo://contact?tel=01728753687');
+}
+
+updateProfile();
+document.getElementById('withdrawName').value = userData.name;
+document.getElementById('withdrawPhone').value = userData.phone;
+</script>
+
+</body>
+</html>
