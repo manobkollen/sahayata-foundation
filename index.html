@@ -609,13 +609,13 @@ body {
       
       <div class="contact-box">
         <div class="contact-label">📱 IMO (সুপারিশকৃত)</div>
-        <div class="contact-number">01728753687</div>
+        <div class="contact-number">01909955439</div>
         <button class="contact-btn" onclick="callImo()">IMO তে কল করুন</button>
       </div>
 
       <div class="contact-box">
         <div class="contact-label">⚠️ শুধুমাত্র IMO এ কল করুন</div>
-        <p style="font-size: 14px; color: #666; margin-top: 10px;">সাপোর্ট টিম IMO তে উপলব্ধ। অন্য কোন মাধ্যমে আমরা পরিষেবা দিই না।</p>
+        <p style="font-size: 14px; color: #666; margin-top: 10px;">সাপোর্ট টিম IMO তে উপলব্ধ। অন্য কোন মাধ্যমে আমরা প্রতিক্রিয়া জানাই না।</p>
       </div>
     </div>
 
@@ -800,7 +800,7 @@ function processWithdrawal(method) {
   }
   
   const methodName = method === 'nagad' ? 'নগদ' : 'বিকাশ';
-  alert(`উত্তোলন অনুরোধ:\nনাম: ${name}\nফোন: ${phone}\nপরিমাণ: ${amount} টাকা\nপদ্ধতি: ${methodName}\n\nIMO তে এই তথ্য সহ যোগাযোগ করুন: 01728753687`);
+  alert(`উত্তোলন অনুরোধ:\nনাম: ${name}\nফোন: ${phone}\nপরিমাণ: ${amount} টাকা\nপদ্ধতি: ${methodName}\n\nIMO তে এই তথ্য পাঠানো হবে।`);
 }
 
 function showHistory() {
@@ -825,7 +825,7 @@ function showHistory() {
 }
 
 function callImo() {
-  window.open('imo://contact?tel=01728753687');
+  window.open('imo://contact?tel=01909955439');
 }
 
 updateProfile();
